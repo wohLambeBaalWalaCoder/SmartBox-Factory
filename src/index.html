@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SmartBox Factory</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <div class="brand">SmartBox Factory<small>Automation that pays back</small></div>
+  <nav aria-label="Sections"><a href="#why">1. Why automate</a><a href="#inputs">2. Inputs</a><a href="#results">3. Results</a></nav>
+</div></header>
+
+<main class="wrap" id="p-why" hidden>
+  <div class="hero">
+    <div class="hero-text"><h1>Save on labour. Scale with fewer people.</h1>
+      <p class="lead">A semi or fully automated corrugated packaging plant produces more with a smaller team, checks quality on the line, and keeps running when manpower is short.</p>
+      <div><a class="btn primary" href="#inputs">Start with your numbers</a></div></div>
+    <div class="dark hero-stats">
+      <div><span>Manpower</span><b>70 → 32</b><span>people, conventional vs fully automated</span></div>
+      <div><span>Output per person</span><b>129 → 281 T</b><span>per year</span></div>
+      <span>Illustrative: 12,000 T plant at 75% utilisation</span></div>
+  </div>
+  <section class="stack"><h2>What automation changes</h2><div class="benefits">
+    <div><h3>Lower labour cost</h3><p>Fewer people in production, handling, packing and inspection.</p></div>
+    <div><h3>Less manpower risk</h3><p>Absenteeism and skill shortages have less effect on production.</p></div>
+    <div><h3>Better quality checks</h3><p>Online inspection on the line in place of manual sampling.</p></div>
+    <div><h3>Room to scale</h3><p>Raise tonnage without adding people at the same rate.</p></div>
+    <div><h3>Safer work</h3><p>Robots and conveyors take over heavy reel and stack lifting.</p></div>
+    <div><h3>Live visibility</h3><p>Production, energy and machine health on one dashboard.</p></div>
+  </div></section>
+  <section class="card"><div><h2>Choose the level of automation</h2><p class="sub">Both options are compared with your own numbers in the next section.</p></div>
+    <div class="scroll"><table class="text"><thead><tr><th scope="col">Area</th><th scope="col">Conventional</th><th scope="col">Semi automated</th><th scope="col">Fully automated</th></tr></thead><tbody>
+      <tr><th scope="row">Reel and stack handling</th><td>Manual</td><td>Conveyors, some manual loading</td><td>AGVs and conveyors</td></tr>
+      <tr><th scope="row">Printing and converting</th><td>Operator set</td><td>Automatic machines, operator fed</td><td>Automatic, linked line</td></tr>
+      <tr><th scope="row">Quality inspection</th><td>Manual sampling</td><td>Online checks at key points</td><td>Online checks throughout</td></tr>
+      <tr><th scope="row">Palletising and dispatch</th><td>Manual</td><td>Manual or part robotic</td><td>Robotic with barcode tracking</td></tr>
+      <tr><th scope="row">Production reporting</th><td>Paper based</td><td>Machine-level data</td><td>Live SCADA / MES dashboard</td></tr>
+      <tr><th scope="row">Best suited to</th><td>Low initial budget</td><td>Step-by-step investment</td><td>Highest labour saving and scale</td></tr>
+    </tbody></table></div>
+    <p class="small">Semi automated scope is a draft, subject to confirmation.</p></section>
+</main>
+
+<main class="wrap" id="p-inputs" hidden>
+  <div class="pagehead"><div><h1>Client and plant inputs</h1><p class="lead">Fill in together with the client. The result updates as you type.</p></div>
+    <div class="actions"><span id="saveState" class="small" role="status"></span><button type="button" class="btn" id="newQuote">New quote</button><button type="button" class="btn" id="openQuotes">Saved quotes</button><button type="button" class="btn primary" id="saveQuote">Save quote</button></div></div>
+  <div class="layout">
+    <form id="form" class="form" autocomplete="off" novalidate></form>
+    <aside>
+      <section class="dark live" aria-live="polite" aria-label="Live result"><h2 id="liveTitle">Live result</h2><div class="live-main"><b id="livePayback"></b><span>Payback period</span></div><dl id="liveRows"></dl><div id="liveNote"></div></section>
+      <section class="card scen"><h2>Scenario</h2><div id="scenarios" class="scenlist"></div><div id="scenEdit"></div></section>
+      <section class="card legend"><h2>Source of each number</h2><p class="small"><b class="ok">Client confirmed</b> in the meeting<br><b class="est">Client estimate</b> to be checked<br><b>Default</b> not yet discussed<br><b class="team">Suggested or entered</b> by the salesperson</p></section>
+    </aside>
+  </div>
+</main>
+
+<main class="wrap" id="p-results" hidden></main>
+
+<dialog id="quotes" aria-labelledby="qh"><div class="stack"><div class="pagehead"><h2 id="qh">Saved quotes</h2><button type="button" class="btn" id="closeQuotes">Close</button></div><div id="quoteList"></div><p class="small">Quotes are saved in this browser on this computer only.</p></div></dialog>
+<script src="model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SmartBox Factory</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root{--navy:#0F172A;--orange:#B45309;--muted:#475569;--line:#E2E8F0;--edge:#64748B;--tint:#FFF7ED;--head:'Space Grotesk',system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#F8FAFC;color:var(--navy);font:400 15px/1.5 'DM Sans',system-ui,sans-serif}
+h1,h2,h3,p,dl,dd{margin:0}h1,h2,h3{font-family:var(--head);line-height:1.2}
+h1{font-size:36px;letter-spacing:-.01em}h2{font-size:22px}h3{font-size:18px}
+input,select,button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
+.wrap{max-width:1248px;margin:0 auto;padding-inline:24px}
+main.wrap{padding-block:40px 56px;display:flex;flex-direction:column;gap:32px}
+.top{background:var(--navy)}.top-in{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-block:14px}
+.brand{font:700 20px/1.2 var(--head);color:#fff}.brand small{display:block;font:400 13px/1.4 'DM Sans',system-ui,sans-serif;color:#CBD5E1}
+nav{display:flex;flex-wrap:wrap;gap:4px}nav a{display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;text-decoration:none;font-weight:600;color:#E2E8F0}nav a:hover{background:#1E293B}nav a[aria-current]{background:#fff;color:var(--navy)}
+.lead{color:var(--muted);font-size:17px;max-width:60ch}.sub,.small{color:var(--muted)}.small{font-size:14px}
+.stack{display:flex;flex-direction:column;gap:20px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--navy);background:transparent;color:var(--navy);font-weight:600;text-decoration:none;cursor:pointer}
+.btn:hover{background:#E2E8F0}.btn.primary{background:var(--orange);border-color:var(--orange);color:#fff}.btn.primary:hover{background:#92400E}
+.link{border:0;background:none;padding:4px 0;min-height:28px;text-decoration:underline;cursor:pointer;font-size:13px;font-weight:600}
+.dark{background:var(--navy);color:#fff;border-radius:12px}.dark span{color:#CBD5E1}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,396px);gap:32px}.hero-text{display:flex;flex-direction:column;gap:20px;justify-content:center}.hero h1{font-size:clamp(34px,4.4vw,52px);line-height:1.1}
+.hero-stats{padding:28px;display:flex;flex-direction:column;gap:24px;font-size:14px}.hero-stats div{display:flex;flex-direction:column}.hero-stats b{font:700 38px/1.2 var(--head)}
+.benefits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:28px}.benefits>div{border-top:2px solid var(--navy);padding-top:14px;display:flex;flex-direction:column;gap:6px}.benefits p{color:var(--muted)}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:20px;min-width:0}
+.scroll{overflow-x:auto}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:560px}th,td{padding:11px 12px;text-align:right;border-bottom:1px solid var(--line);font-weight:400}
+th:first-child{text-align:left;font-weight:500}thead th,thead th:first-child{font-weight:600;color:var(--muted);border-color:#CBD5E1}.text th,.text td{text-align:left;vertical-align:top}
+tr.total>*{font-weight:700;border-top:1px solid var(--navy);border-bottom:0}.hl{background:var(--tint)}
+.pagehead{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end}.pagehead>div:first-child{display:flex;flex-direction:column;gap:8px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 296px;gap:24px;align-items:start}
+.form{display:flex;flex-direction:column;gap:24px;min-width:0}aside{display:flex;flex-direction:column;gap:20px;position:sticky;top:16px}aside h2{font-size:18px}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:20px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field>label{font-weight:600;font-size:14px}
+.box{display:flex;align-items:center;border:1px solid var(--edge);border-radius:8px;background:#fff}.box:focus-within{outline:3px solid #F59E0B;outline-offset:1px}
+.box input,.box select{flex:1;min-width:0;width:100%;height:44px;border:0;background:transparent;padding:0 12px;font-weight:500;outline:0}.box .unit{padding-right:12px;color:var(--muted);font-size:14px;white-space:nowrap}
+.box.calc{background:#F1F5F9;border-color:var(--line)}.box.calc output{flex:1;padding:0 12px;height:44px;display:flex;align-items:center;font-weight:500}
+.bad,.box.bad{border-color:#B91C1C!important;background:#FEF2F2!important}
+.meta{display:flex;flex-wrap:wrap;gap:0 10px;align-items:center;font-size:13px;color:var(--muted);min-height:28px}
+.meta select{border:0;background:none;padding:4px 0;font-weight:600;font-size:13px;cursor:pointer;margin-left:-4px}.ok,.meta select.confirmed{color:#166534}.est,.meta select.estimate{color:#92400E}.team{color:#1D4ED8}
+.diff .box{border-color:var(--orange);background:var(--tint)}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px}.levels label{display:flex;gap:12px;padding:16px;border:1px solid var(--edge);border-radius:10px;cursor:pointer}.levels label:has(:checked){border:2px solid var(--orange);padding:15px;background:var(--tint)}.levels input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--orange)}.levels span{display:flex;flex-direction:column}.levels small{font-size:14px;color:var(--muted)}
+.cell{width:88px;height:44px;border:1px solid var(--edge);border-radius:8px;padding:0 10px;text-align:right;background:#fff}.cell.sug{color:var(--muted)}.cell.diff{border-color:var(--orange);background:var(--tint)}
+.split{display:flex;height:44px;border-radius:8px;overflow:hidden;font-weight:600;background:#FED7AA}.split div{display:flex;align-items:center;padding:0 14px;white-space:nowrap;overflow:hidden}.split .d{background:var(--navy);color:#fff}.split .o{flex:1;justify-content:flex-end}
+.live{padding:24px;display:flex;flex-direction:column;gap:14px}.live-main{display:flex;flex-direction:column}.live-main b{font:700 40px/1.1 var(--head)}.live dl{display:flex;flex-direction:column;gap:10px}.live dl div{display:flex;justify-content:space-between;gap:12px}.live dt{color:#CBD5E1}.live dd{font-weight:700;white-space:nowrap}
+#liveNote{font-size:14px;color:#FED7AA}#liveNote:empty{display:none}#liveNote button{color:#fff}
+.scenlist{display:flex;flex-direction:column;gap:8px}.scenlist button{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--edge);background:#fff;text-align:left;font-weight:600;cursor:pointer}.scenlist button[aria-pressed=true]{border-color:var(--orange);background:var(--tint)}#scenEdit{display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--muted)}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:24px}.big section{border-radius:12px;padding:32px;display:flex;flex-direction:column;gap:8px}.big h2{font:600 17px 'DM Sans',system-ui,sans-serif}.big b{font:700 clamp(40px,6vw,68px)/1.05 var(--head);letter-spacing:-.02em}.big .warm{background:var(--tint);border:1px solid #FED7AA}.big .warm span{color:var(--muted)}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:24px}
+.kv div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}.kv div:last-child{border:0}.kv dd{white-space:nowrap}.kv .s{font-weight:700}
+.notice{border:1px solid #F59E0B;background:var(--tint);border-radius:12px;padding:20px 24px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}.notice ul{margin:0;padding-left:20px}
+dialog{border:0;border-radius:12px;padding:24px;width:min(680px,calc(100vw - 32px));color:inherit}dialog::backdrop{background:rgba(15,23,42,.5)}
+.quote{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+@media(max-width:1000px){.layout{display:flex;flex-direction:column;align-items:stretch}aside{display:contents}.live{order:-2;position:sticky;top:0;z-index:2;padding:14px 20px;gap:8px 24px;flex-direction:row;flex-wrap:wrap;align-items:center}.live h2{display:none}.live-main b{font-size:28px}.live dl{flex:1;flex-direction:row;flex-wrap:wrap;gap:4px 20px}.live dl div{flex-direction:column;gap:0}.live dt{font-size:13px}#liveNote{flex-basis:100%}.scen{order:-1}.scenlist{flex-direction:row;flex-wrap:wrap}}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}h1{font-size:30px}.live dl div:nth-child(n+3){display:none}.wrap{padding-inline:16px}.card{padding:18px}nav a{padding:0 12px}}
+@media(max-width:1000px){[data-k],[data-c],.field,.levels label{scroll-margin-top:130px}}
+@media(max-width:600px){
+main.wrap{padding-block:24px 40px;gap:24px}
+.box input,.box select,.cell{font-size:16px}.meta select,.link{min-height:40px}
+.live{padding:12px 14px;gap:6px 14px;flex-wrap:wrap}.live-main b{font-size:24px}.live-main span{font-size:12px}.live dl{flex-wrap:nowrap;gap:12px;justify-content:space-between}.live dt{font-size:12px;white-space:nowrap}
+#saveState{flex-basis:100%}#saveState:empty{display:none}
+.wrap{padding-inline:12px}.card{padding:18px 14px}table{min-width:0;font-size:12px;line-height:1.35}th,td{padding:10px 3px}
+th:first-child{position:sticky;left:0;background:#fff;z-index:1}td:not(:has(input)){white-space:nowrap}
+.cell{width:56px;padding:0 6px}.cell::placeholder{font-size:11px;letter-spacing:-.02em}
+.text,.text tbody,.text tr,.text th,.text td{display:block;white-space:normal!important;border:0}.text thead{display:none}.text{font-size:15px}
+.text tr{padding:12px 0;border-bottom:1px solid var(--line)}.text tr:last-child{border:0}.text th{font-weight:700;padding:0 0 4px}
+.text td{display:grid;grid-template-columns:120px 1fr;gap:8px;padding:3px 0}.text td::before{color:var(--muted)}.text td:nth-child(2)::before{content:'Conventional'}.text td:nth-child(3)::before{content:'Semi'}.text td:nth-child(4)::before{content:'Fully'}
+.big section{padding:22px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <div class="brand">SmartBox Factory<small>Automation that pays back</small></div>
+  <nav aria-label="Sections"><a href="#why">1. Why automate</a><a href="#inputs">2. Inputs</a><a href="#results">3. Results</a></nav>
+</div></header>
+
+<main class="wrap" id="p-why" hidden>
+  <div class="hero">
+    <div class="hero-text"><h1>Save on labour. Scale with fewer people.</h1>
+      <p class="lead">A semi or fully automated corrugated packaging plant produces more with a smaller team, checks quality on the line, and keeps running when manpower is short.</p>
+      <div><a class="btn primary" href="#inputs">Start with your numbers</a></div></div>
+    <div class="dark hero-stats">
+      <div><span>Manpower</span><b>70 → 32</b><span>people, conventional vs fully automated</span></div>
+      <div><span>Output per person</span><b>129 → 281 T</b><span>per year</span></div>
+      <span>Illustrative: 12,000 T plant at 75% utilisation</span></div>
+  </div>
+  <section class="stack"><h2>What automation changes</h2><div class="benefits">
+    <div><h3>Lower labour cost</h3><p>Fewer people in production, handling, packing and inspection.</p></div>
+    <div><h3>Less manpower risk</h3><p>Absenteeism and skill shortages have less effect on production.</p></div>
+    <div><h3>Better quality checks</h3><p>Online inspection on the line in place of manual sampling.</p></div>
+    <div><h3>Room to scale</h3><p>Raise tonnage without adding people at the same rate.</p></div>
+    <div><h3>Safer work</h3><p>Robots and conveyors take over heavy reel and stack lifting.</p></div>
+    <div><h3>Live visibility</h3><p>Production, energy and machine health on one dashboard.</p></div>
+  </div></section>
+  <section class="card"><div><h2>Choose the level of automation</h2><p class="sub">Both options are compared with your own numbers in the next section.</p></div>
+    <div class="scroll"><table class="text"><thead><tr><th scope="col">Area</th><th scope="col">Conventional</th><th scope="col">Semi automated</th><th scope="col">Fully automated</th></tr></thead><tbody>
+      <tr><th scope="row">Reel and stack handling</th><td>Manual</td><td>Conveyors, some manual loading</td><td>AGVs and conveyors</td></tr>
+      <tr><th scope="row">Printing and converting</th><td>Operator set</td><td>Automatic machines, operator fed</td><td>Automatic, linked line</td></tr>
+      <tr><th scope="row">Quality inspection</th><td>Manual sampling</td><td>Online checks at key points</td><td>Online checks throughout</td></tr>
+      <tr><th scope="row">Palletising and dispatch</th><td>Manual</td><td>Manual or part robotic</td><td>Robotic with barcode tracking</td></tr>
+      <tr><th scope="row">Production reporting</th><td>Paper based</td><td>Machine-level data</td><td>Live SCADA / MES dashboard</td></tr>
+      <tr><th scope="row">Best suited to</th><td>Low initial budget</td><td>Step-by-step investment</td><td>Highest labour saving and scale</td></tr>
+    </tbody></table></div>
+    <p class="small">Semi automated scope is a draft, subject to confirmation.</p></section>
+</main>
+
+<main class="wrap" id="p-inputs" hidden>
+  <div class="pagehead"><div><h1>Client and plant inputs</h1><p class="lead">Fill in together with the client. The result updates as you type.</p></div>
+    <div class="actions"><span id="saveState" class="small" role="status"></span><button type="button" class="btn" id="newQuote">New quote</button><button type="button" class="btn" id="openQuotes">Saved quotes</button><button type="button" class="btn primary" id="saveQuote">Save quote</button></div></div>
+  <div class="layout">
+    <form id="form" class="form" autocomplete="off" novalidate></form>
+    <aside>
+      <section class="dark live" aria-live="polite" aria-label="Live result"><h2 id="liveTitle">Live result</h2><div class="live-main"><b id="livePayback"></b><span>Payback period</span></div><dl id="liveRows"></dl><div id="liveNote"></div></section>
+      <section class="card scen"><h2>Scenario</h2><div id="scenarios" class="scenlist"></div><div id="scenEdit"></div></section>
+      <section class="card legend"><h2>Source of each number</h2><p class="small"><b class="ok">Client confirmed</b> in the meeting<br><b class="est">Client estimate</b> to be checked<br><b>Default</b> not yet discussed<br><b class="team">Suggested or entered</b> by the salesperson</p></section>
+    </aside>
+  </div>
+</main>
+
+<main class="wrap" id="p-results" hidden></main>
+
+<dialog id="quotes" aria-labelledby="qh"><div class="stack"><div class="pagehead"><h2 id="qh">Saved quotes</h2><button type="button" class="btn" id="closeQuotes">Close</button></div><div id="quoteList"></div><p class="small">Quotes are saved in this browser on this computer only.</p></div></dialog>
+<script>
+/* SmartBox Factory model. All money in Rs crore unless a label says otherwise.
+   Values live in a flat map; a null plant value means "use the suggestion". */
+(function (root) {
+  'use strict';
+  const BASE_CAPACITY = 12000;
+  const DEPTS = ['Production', 'Material handling', 'Quality inspection', 'Packing and dispatch', 'Maintenance', 'Admin and supervision'];
+  // [key, label, amount at 12,000 T]
+  const CAPEX = [
+    ['building', 'Building and civil works', 4.5], ['corrugation', 'Corrugation line', 8],
+    ['printing', 'Printing and converting', 5], ['robotics', 'Robotics and handling', 3.5],
+    ['utilities', 'Utilities and compressed air', 2], ['electrical', 'Electrical and digital', 1.5],
+    ['engineering', 'Engineering and installation', 1], ['contingency', 'Pre-operative, contingency', 1]
+  ];
+  const CONV = [32, 12, 6, 10, 5, 5], FULL = [14, 3, 3, 4, 4, 4];
+  const LEVELS = { full: 'Fully automated', semi: 'Semi automated' };
+
+  function defaults() {
+    const v = {
+      level: 'full', capacity: BASE_CAPACITY, util: 75, days: 300, shifts: 2, asp: 95, varCost: 80,
+      paper: null, waste: 0, ctc: 2.5, wc: null, land: null, debtPct: 50, rate: 10, years: 7, tax: 25.58
+    };
+    CONV.forEach((n, i) => { v['conv.' + i] = n; });
+    ['full', 'semi'].forEach(l => {
+      DEPTS.forEach((_, i) => { v[l + '.people.' + i] = null; });
+      CAPEX.forEach(c => { v[l + '.capex.' + c[0]] = null; });
+      v[l + '.amc'] = null; v[l + '.otherFixed'] = null; v[l + '.dep'] = null;
+    });
+    return v;
+  }
+
+  // Suggested value for a plant figure, or null when it has to be entered.
+  function suggest(key, v) {
+    const ratio = v.capacity > 0 ? v.capacity / BASE_CAPACITY : 1;
+    const plant = Math.pow(ratio, 0.6);
+    if (key === 'wc') return 3.5 * ratio;
+    if (key.endsWith('.otherFixed')) return 4.3;
+    if (!key.startsWith('full.')) return null;
+    if (key === 'full.amc') return 0.4;
+    if (key === 'full.dep') return 2.2 * plant;
+    let m = key.match(/^full\.people\.(\d)$/);
+    if (m) return FULL[+m[1]];
+    m = key.match(/^full\.capex\.(\w+)$/);
+    if (m) return CAPEX.find(c => c[0] === m[1])[2] * plant;
+    return null;
+  }
+  const canSuggest = key => key === 'wc' || /^(full|semi)\./.test(key);
+  const scales = key => key === 'wc' || key === 'full.dep' || key.startsWith('full.capex.');
+  function value(key, v) { return v[key] == null && canSuggest(key) ? suggest(key, v) : v[key]; }
+
+  function compute(v, level) {
+    level = level || v.level;
+    const missing = [], errors = [], warnings = [];
+    const need = (key, label) => {
+      const x = value(key, v);
+      if (x == null) { missing.push({ key, label }); return 0; }
+      return x;
+    };
+    const cap = need('capacity', 'Installed capacity'), util = need('util', 'Capacity utilisation');
+    const days = need('days', 'Working days'), shifts = need('shifts', 'Shifts');
+    const asp = need('asp', 'Average selling price'), vc = need('varCost', 'Material and variable cost');
+    const ctc = need('ctc', 'Average cost per person'), waste = v.waste || 0;
+    const debtPct = need('debtPct', 'Debt share');
+    const rate = debtPct > 0 ? need('rate', 'Interest rate') : (v.rate || 0);
+    const years = debtPct > 0 ? need('years', 'Loan period') : (v.years || 0);
+    const tax = need('tax', 'Tax rate');
+    let conv = 0, people = 0, plantCost = 0;
+    DEPTS.forEach((d, i) => {
+      conv += need('conv.' + i, d + ' (without automation)');
+      people += need(level + '.people.' + i, d + ' (' + LEVELS[level].toLowerCase() + ')');
+    });
+    CAPEX.forEach(c => { plantCost += need(level + '.capex.' + c[0], c[1]); });
+    const amc = need(level + '.amc', 'Automation maintenance');
+    const other = need(level + '.otherFixed', 'Other fixed expenses');
+    const dep = need(level + '.dep', 'Depreciation');
+    const wc = need('wc', 'Working capital'), land = v.land || 0;
+
+    const gone = k => missing.some(m => m.key === k);
+    if (!gone('capacity') && cap <= 0) errors.push('Installed capacity must be more than 0.');
+    if (util > 100) errors.push('Capacity utilisation cannot be above 100%.');
+    if (!gone('util') && util <= 0) errors.push('Capacity utilisation must be more than 0%.');
+    if (!gone('asp') && asp <= 0) errors.push('Average selling price must be more than 0.');
+    if (days > 366) errors.push('Working days cannot be above 366.');
+    if (debtPct > 100) errors.push('Debt share cannot be above 100%.');
+    if (tax > 100) errors.push('Tax rate cannot be above 100%.');
+    if (waste > 100) errors.push('Waste reduction cannot be above 100%.');
+    if (debtPct > 0 && !gone('years') && years <= 0) errors.push('Loan period must be more than 0 years when there is debt.');
+    if (v.paper != null && v.paper > vc) errors.push('Paper cost cannot be more than the total material and variable cost.');
+
+    if (vc >= asp && asp > 0) warnings.push('Selling price does not cover the material and variable cost.');
+    if (util > 0 && util < 40) warnings.push('Utilisation below 40% is unusually low.');
+    if (waste > 5) warnings.push('A waste reduction above 5% is high. Check it with the client.');
+    if (ctc > 0 && (ctc < 1.2 || ctc > 12)) warnings.push('Average cost per person looks unusual. It is in ₹ lakh per year.');
+    if (rate > 20) warnings.push('Interest rate above 20% looks unusual.');
+    if (shifts > 3) warnings.push('More than 3 shifts a day looks unusual.');
+    if (cap > 0 && (cap < 4000 || cap > 36000)) warnings.push('This capacity is far from 12,000 T, so suggested investment figures are only rough.');
+    if (cap > 0 && cap !== BASE_CAPACITY) {
+      const keys = DEPTS.map((_, i) => level + '.people.' + i).concat(level + '.amc', level + '.otherFixed');
+      if (keys.some(k => v[k] == null && suggest(k, v) != null)) warnings.push('Manpower, maintenance or other fixed expenses still use 12,000 T figures. Review them for this capacity.');
+    }
+
+    const r = { level, missing, errors, warnings, ok: !missing.length && !errors.length };
+    r.production = cap * util / 100;
+    r.perDay = days > 0 ? r.production / days : null;
+    r.perShift = days > 0 && shifts > 0 ? r.perDay / shifts : null;
+    r.conv = conv; r.people = people; r.salaries = people * ctc / 100;
+    r.plantCost = plantCost; r.investment = plantCost + wc + land;
+    r.debt = r.investment * debtPct / 100; r.own = r.investment - r.debt; r.interest = r.debt * rate / 100;
+    r.turnover = r.production * asp / 1e4;
+    // Waste reduction applies to paper when the paper cost is known, else to all material cost.
+    r.wasteSaving = r.production * (v.paper != null ? v.paper : vc) * waste / 100 / 1e4;
+    r.variable = r.production * vc / 1e4 - r.wasteSaving;
+    r.amc = amc; r.other = other; r.dep = dep;
+    r.ebitda = r.turnover - r.variable - r.salaries - amc - other;
+    r.margin = r.turnover > 0 ? r.ebitda / r.turnover : null;
+    r.pbt = r.ebitda - dep - r.interest;
+    r.tax = Math.max(0, r.pbt * tax / 100);
+    r.pat = r.pbt - r.tax;
+    r.cash = r.pat + dep;
+    r.payback = r.cash > 0 ? r.investment / r.cash : null;
+    r.principal = r.debt > 0 && years > 0 ? r.debt / years : 0;
+    r.afterLoan = r.cash - r.principal;
+    r.dscr = r.principal + r.interest > 0 ? (r.cash + r.interest) / (r.principal + r.interest) : null;
+    r.labourSaving = (conv - people) * ctc / 100;
+    r.saving = r.labourSaving - amc + r.wasteSaving;
+    r.perPerson = people > 0 ? r.production / people : null;
+    r.perPersonConv = conv > 0 ? r.production / conv : null;
+    if (r.ok && r.cash <= 0) warnings.push('The plant does not generate cash with these inputs, so there is no payback.');
+    if (r.ok && r.dscr != null && r.dscr < 1) warnings.push('Yearly cash does not cover the loan repayment (DSCR below 1).');
+    return r;
+  }
+
+  const api = { BASE_CAPACITY, DEPTS, CAPEX, LEVELS, defaults, suggest, canSuggest, scales, value, compute };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Model = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>
+'use strict';
+const M = window.Model, $ = id => document.getElementById(id), /* storage names stay as they were so saved quotes keep opening */ STORE = 'jts-quotes-v1', DRAFT = 'jts-draft-v1';
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const num = (x, d = 0) => x == null ? '–' : x.toLocaleString('en-IN', { minimumFractionDigits: d, maximumFractionDigits: d });
+const cr = (x, d = 2) => x == null ? '–' : (x < -0.004 ? '−' : '') + '₹' + num(Math.abs(x), d) + ' Cr';
+const yrs = x => x == null ? 'No payback' : num(x, 1) + ' years';
+const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+const SRC = { default: 'Default', estimate: 'Client estimate', confirmed: 'Client confirmed' };
+// Ten inputs that move the result most; shown as "x of 10 confirmed".
+const KEY = ['capacity', 'util', 'days', 'asp', 'varCost', 'conv', 'ctc', 'otherFixed', 'debtPct', 'rate'];
+
+/* ---------- quote state: the Expected scenario holds every value, the others only their differences ---------- */
+let q, active = 0, dirty = false;
+function newQuote() {
+  return { id: 'q' + Date.now() + Math.random().toString(36).slice(2, 6), client: { type: 'New plant', date: today() }, base: M.defaults(), src: {}, scenarios: [
+    { name: 'Expected', over: {}, src: {} }, { name: 'Conservative', over: { util: 60 }, src: {} }, { name: 'Optimistic', over: { util: 90 }, src: {} }] };
+}
+const vals = i => Object.assign({}, q.base, i ? q.scenarios[i].over : {});
+const cur = () => vals(active);
+const isDiff = k => active > 0 && k in q.scenarios[active].over;
+function srcOf(k, i = active) {
+  const s = q.scenarios[i];
+  if (i && k in s.src) return s.src[k];
+  if (i && k in s.over) return 'estimate';
+  return q.src[k] || 'default';
+}
+function setVal(k, x) {
+  if (active) {
+    // Same as Expected means no difference to keep.
+    if (x === q.base[k]) delete q.scenarios[active].over[k]; else q.scenarios[active].over[k] = x;
+  } else q.base[k] = x;
+}
+function setSrc(k, s) { if (active) q.scenarios[active].src[k] = s; else q.src[k] = s; }
+function read(key) { try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; } }
+function write(key, x) { try { localStorage.setItem(key, JSON.stringify(x)); return true; } catch (e) { return false; } }
+const usable = x => x && x.base && Array.isArray(x.scenarios) && x.scenarios.length && x.client;
+function load(x) { q = x; q.base = Object.assign(M.defaults(), q.base); q.src = q.src || {}; active = 0; }
+function changed() { dirty = true; write(DRAFT, { q, dirty }); paint(); }
+
+/* ---------- form ---------- */
+const team = (k, label, unit) => ({ k, label, unit, team: true });
+const cl = (k, label, unit, o) => Object.assign({ k, label, unit, src: true }, o);
+const calc = (id, label, unit) => ({ id, label, unit });
+const LV = k => '@' + k; // "@amc" means the active automation level's amc
+const real = k => k[0] === '@' ? cur().level + '.' + k.slice(1) : k;
+function field(f) {
+  const id = 'f-' + (f.k || f.id).replace(/[@.]/g, '_'), unit = f.unit ? `<span class="unit">${f.unit}</span>` : '';
+  if (f.id) return `<div class="field"><label for="${id}">${f.label}</label><div class="box calc"><output id="${id}"></output>${unit}</div><div class="meta">Calculated</div></div>`;
+  return `<div class="field" data-field="${f.k}"><label for="${id}">${f.label}</label><div class="box"><input id="${id}" data-k="${f.k}" inputmode="decimal" ${f.opt ? 'placeholder="Optional"' : ''}>${unit}</div><div class="meta">${f.src ? srcSelect(f.k, f.label) : ''}<span data-hint="${f.k}">${f.hint || ''}</span></div></div>`;
+}
+const srcSelect = (k, label) => `<select data-src="${k}" aria-label="Source of ${esc(label.toLowerCase())}">${Object.entries(SRC).map(([a, b]) => `<option value="${a}">${b}</option>`).join('')}</select>`;
+const card = (t, sub, inner) => `<section class="card"><div><h2>${t}</h2>${sub ? `<p class="sub">${sub}</p>` : ''}</div>${inner}</section>`;
+const fields = a => `<div class="fields">${a.map(field).join('')}</div>`;
+function buildForm() {
+  const c = (k, label, extra) => `<div class="field"><label for="c-${k}">${label}</label><div class="box">${extra || `<input id="c-${k}" data-c="${k}" maxlength="120">`}</div></div>`;
+  $('form').innerHTML =
+    card('Client', '', `<div class="fields">${c('company', 'Company')}${c('contact', 'Contact person')}${c('location', 'Plant location')}${c('type', 'Plant type', '<select id="c-type" data-c="type"><option>New plant</option><option>Existing plant, upgrade</option><option>Existing plant, expansion</option></select>')}${c('sales', 'Salesperson')}${c('date', 'Quote date', '<input id="c-date" data-c="date" type="date">')}</div>`) +
+    card('Automation level', '', `<div class="levels"><label><input type="radio" name="level" value="full"><span><b>Fully automated</b><small>Highest labour saving</small></span></label><label><input type="radio" name="level" value="semi"><span><b>Semi automated</b><small>More people, needs plant figures</small></span></label></div>`) +
+    card('Plant and market', '', fields([cl('capacity', 'Installed capacity', 'T / year'), cl('util', 'Capacity utilisation', '%'), cl('days', 'Working days', 'days / year'), cl('shifts', 'Shifts', 'per day'), cl('asp', 'Average selling price', '₹ / kg'), cl('varCost', 'Material and variable cost', '₹ / kg'), { k: 'paper', label: 'Of which paper', unit: '₹ / kg', opt: 1 }, cl('waste', 'Expected waste reduction', '%'), calc('perDay', 'Production', 'T / day')]) +
+      '<p class="small">Enter a waste reduction only when the client agrees to it. It applies to paper cost if that is filled in, otherwise to all material and variable cost.</p>') +
+    card('Manpower and running costs', '', `<div class="scroll"><table><thead><tr><th scope="col">People by department</th><th scope="col">Without automation</th><th scope="col" data-col="semi">Semi automated</th><th scope="col" data-col="full">Fully automated</th></tr></thead><tbody>${M.DEPTS.map((d, i) => `<tr><th scope="row">${d}</th>${[['conv.', 'without automation'], ['semi.people.', 'semi automated'], ['full.people.', 'fully automated']].map(([p, l]) => `<td ${p === 'conv.' ? '' : `data-col="${p.slice(0, 4)}"`}><input class="cell" data-k="${p + i}" inputmode="decimal" aria-label="${d}, ${l}"></td>`).join('')}</tr>`).join('')}<tr class="total"><th scope="row">Total</th><td id="t-conv"></td><td id="t-semi" data-col="semi"></td><td id="t-full" data-col="full"></td></tr></tbody></table></div><div class="meta">Manpower without automation: ${srcSelect('conv', 'manpower without automation')}</div>` +
+      fields([cl('ctc', 'Average cost per person', '₹ lakh / year'), team(LV('amc'), 'Automation maintenance', '₹ Cr / year'), Object.assign(team(LV('otherFixed'), 'Other fixed expenses', '₹ Cr / year'), { src: true, srcKey: 'otherFixed' }), calc('salaries', 'Total salaries', '₹ Cr / year')]) + '<p class="small">Other fixed expenses must not include salaries or automation maintenance.</p>') +
+    card('Investment', 'Suggested figures adjust with capacity. You can change every item for each quote.', fields(M.CAPEX.map(c => team(LV('capex.' + c[0]), c[1], '₹ Cr')).concat([team('wc', 'Working capital', '₹ Cr'), { k: 'land', label: 'Land, if to be bought', unit: '₹ Cr', opt: 1 }, calc('investment', 'Total investment', '₹ Cr')]))) +
+    card('Debt and own contribution', 'Interest does not change EBITDA. It changes PAT, cash accrual and payback.', '<div class="split" id="split"><div class="d"></div><div class="o"></div></div>' + fields([cl('debtPct', 'Debt share', '%'), calc('debt', 'Debt', '₹ Cr'), calc('own', 'Own contribution', '₹ Cr'), cl('rate', 'Interest rate', '% / year'), cl('years', 'Loan period', 'years'), calc('interest', 'Interest, first year', '₹ Cr'), team(LV('dep'), 'Depreciation', '₹ Cr / year'), cl('tax', 'Tax rate', '%')])) +
+    '<div class="actions" style="justify-content:flex-end"><a class="btn primary" href="#results">See results</a></div>';
+}
+const srcKey = k => k === '@otherFixed' ? 'otherFixed' : k;
+const show = x => x == null ? '' : String(+(+x).toFixed(4)).replace(/^\d{4,}(?=\.|$)/, m => (+m).toLocaleString('en-IN'));
+const showSug = x => x == null ? '' : show((+x).toFixed(2));
+function parse(s) { s = s.replace(/[,\s₹%]/g, ''); if (!s) return null; const n = Number(s); return isFinite(n) && n >= 0 && /^[\d.]+$/.test(s) ? n : NaN; }
+function fillOne(el, v) {
+  const k = real(el.dataset.k), own = v[k];
+  el.value = own != null ? show(own) : M.canSuggest(k) ? showSug(M.suggest(k, v)) : '';
+}
+function fill() { // push state into the form; only on load, scenario or level switches
+  const v = cur();
+  document.querySelectorAll('[data-k]').forEach(el => { fillOne(el, v); el.classList.remove('bad'); el.closest('.box')?.classList.remove('bad'); });
+  document.querySelectorAll('[data-c]').forEach(el => { el.value = q.client[el.dataset.c] || ''; });
+  document.querySelectorAll('[name=level]').forEach(el => { el.checked = el.value === v.level; });
+}
+
+/* ---------- painting ---------- */
+function paint() {
+  const v = cur(), r = M.compute(v);
+  document.querySelectorAll('[data-k]').forEach(el => {
+    const k = real(el.dataset.k), sug = v[k] == null && M.canSuggest(k);
+    if (sug && el !== document.activeElement && !el.classList.contains('bad') && !el.closest('.box')?.classList.contains('bad')) fillOne(el, v);
+    if (el.classList.contains('cell')) { el.classList.toggle('sug', sug); el.classList.toggle('diff', isDiff(k)); el.placeholder = sug && M.suggest(k, v) == null ? 'Needed' : ''; }
+  });
+  document.querySelectorAll('[data-field]').forEach(el => {
+    const fk = el.dataset.field, k = real(fk), hint = el.querySelector('[data-hint]');
+    el.classList.toggle('diff', isDiff(k));
+    let h = '';
+    if (M.canSuggest(k)) {
+      const s = M.suggest(k, v);
+      if (v[k] != null) h = '<b class="team">Entered</b>' + (s != null && !isDiff(k) ? ` <button type="button" class="link" data-reset="${k}">Use suggested</button>` : '');
+      else if (s == null) h = '<b class="est">Figure needed</b>';
+      else h = `<b class="team">Suggested</b>` + (M.scales(k) && v.capacity !== M.BASE_CAPACITY ? ' <span>Indicative</span>' : '');
+      if (fk === '@otherFixed') h = v[k] != null && !isDiff(k) ? `<button type="button" class="link" data-reset="${k}">Use suggested</button>` : '';
+    }
+    if (isDiff(k)) h += ` <button type="button" class="link" data-reset="${k}">Same as Expected</button>`;
+    if (hint.innerHTML !== h) hint.innerHTML = h;
+  });
+  document.querySelectorAll('[data-src]').forEach(el => { const s = srcOf(srcKey(el.dataset.src)); el.value = s; el.className = s; });
+  const out = (id, x) => { $('f-' + id).textContent = x; };
+  const part = keys => !keys.some(k => r.missing.some(m => m.key === k || m.key.startsWith(k + '.')));
+  out('perDay', r.perDay != null ? num(r.perDay, 1) : '–');
+  out('salaries', part([v.level + '.people', 'ctc']) ? num(r.salaries, 2) : '–');
+  const inv = part([v.level + '.capex']);
+  out('investment', inv ? num(r.investment, 2) : '–');
+  ['debt', 'own', 'interest'].forEach(k => out(k, inv && part(['debtPct', 'rate']) ? num(r[k], 2) : '–'));
+  const total = p => { let s = 0, any = false; M.DEPTS.forEach((_, i) => { const x = M.value(p + i, v); if (x != null) { s += x; any = true; } }); return any ? show(s) : '–'; };
+  $('t-conv').textContent = total('conv.'); $('t-semi').textContent = total('semi.people.'); $('t-full').textContent = total('full.people.');
+  document.querySelectorAll('[data-col]').forEach(el => el.classList.toggle('hl', el.dataset.col === v.level));
+  const d = Math.min(100, Math.max(0, v.debtPct || 0)), sp = $('split').children;
+  sp[0].style.width = d + '%'; sp[0].hidden = d === 0; sp[0].textContent = d >= 15 ? `Debt ${show(d)}%` : ''; sp[1].hidden = d === 100; sp[1].textContent = d <= 85 ? `Own ${show(100 - d)}%` : '';
+  paintLive(r); paintScenarios(); paintResults();
+  $('saveState').textContent = dirty ? 'Not saved yet' : q.savedAt ? 'Saved' : '';
+}
+const missText = r => r.missing.length > 3 ? `${r.missing.length} figures needed` : 'Needed: ' + r.missing.map(m => m.label).join(', ');
+function paintLive(r) {
+  $('liveTitle').textContent = 'Live result: ' + q.scenarios[active].name;
+  $('livePayback').textContent = r.ok ? yrs(r.payback) : '–';
+  $('liveRows').innerHTML = [['Automation saving', r.saving], ['EBITDA', r.ebitda], ['Interest', r.interest], ['PAT', r.pat]].map(([a, b]) => `<div><dt>${a}</dt><dd>${r.ok ? cr(b) : '–'}</dd></div>`).join('');
+  $('liveNote').innerHTML = r.errors.concat(r.missing.length ? [missText(r)] : []).concat(r.ok ? r.warnings : []).map(x => `<p>${esc(x)}</p>`).join('') + (r.missing.length ? `<button type="button" class="link" data-goto="${r.missing[0].key}">Go to the first one</button>` : '');
+}
+let scenKey = '';
+function paintScenarios() {
+  const key = q.id + active + '|' + q.scenarios.length;
+  $('scenarios').innerHTML = q.scenarios.map((s, i) => `<button type="button" data-scen="${i}" aria-pressed="${i === active}">${esc(s.name)}</button>`).join('') + (q.scenarios.length < 6 ? '<button type="button" data-scen="add">+ Add scenario</button>' : '');
+  if (key !== scenKey) {
+    $('scenEdit').innerHTML = active ? `<label for="scenName">Scenario name</label><div class="box"><input id="scenName" maxlength="40" value="${esc(q.scenarios[active].name)}"></div><p>Only what you change here differs from Expected. Changed fields are shaded.</p><button type="button" class="link" id="scenDel" style="align-self:flex-start">Remove this scenario</button>` : '<p>Fill in Expected first. The other scenarios copy it and keep only their own changes.</p>';
+    scenKey = key;
+  }
+}
+const kv = rows => `<dl class="kv">${rows.map(([a, b, s]) => `<div class="${s ? 's' : ''}"><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
+function paintResults() {
+  const v = cur(), r = M.compute(v), s = q.scenarios[active], c = q.client, el = $('p-results');
+  const conf = KEY.filter(k => srcOf(k) === 'confirmed').length;
+  let h = `<div class="pagehead"><div><h1>${c.company ? 'What ' + esc(c.company) + ' gains' : 'What the client gains'}</h1><p class="lead">${esc(s.name)} scenario: ${M.LEVELS[v.level].toLowerCase()}, ${show(v.capacity) || '–'} T capacity, ${show(v.util) || '–'}% utilisation, ${show(v.debtPct) || '–'}% debt</p><p class="small">${conf} of ${KEY.length} key inputs confirmed by the client</p></div><div class="actions"><a class="btn" href="#inputs">Change inputs</a></div></div>`;
+  if (!r.ok) h += `<section class="notice"><h2>${r.errors.length ? 'Some inputs need correcting' : 'More figures needed'}</h2><ul>${r.errors.map(e => `<li>${esc(e)}</li>`).join('')}${r.missing.map(m => `<li>${esc(m.label)}</li>`).join('')}</ul><button type="button" class="btn" ${r.missing.length ? `data-goto="${r.missing[0].key}"` : 'data-goto=""'}>Go to inputs</button></section>`;
+  else {
+    if (r.warnings.length) h += `<section class="notice"><h2>Please check</h2><ul>${r.warnings.map(w => `<li>${esc(w)}</li>`).join('')}</ul></section>`;
+    const lab = r.conv - r.people;
+    h += `<div class="big"><section class="dark"><h2>Payback period</h2><b>${yrs(r.payback)}</b><span>${cr(r.investment)} investment ÷ ${cr(r.cash)} yearly cash accrual</span></section><section class="warm"><h2>${r.saving < 0 ? 'Extra yearly cost of automation' : 'Yearly saving from automation'}</h2><b>${cr(Math.abs(r.saving))}</b><span>Compared with a conventional plant of ${show(r.conv)} people</span></section></div>`;
+    h += `<div class="three">${card('Where the saving comes from', '', kv([[`Labour ${lab < 0 ? 'added' : 'saved'} (${show(Math.abs(lab))} people)`, cr(r.labourSaving)], ['Added maintenance', cr(-r.amc)], ['Waste reduction', r.wasteSaving > 0 ? cr(r.wasteSaving) : 'Not claimed'], ['Net yearly saving', cr(r.saving), 1]]))}${card('Profit after funding', '', kv([['Turnover', cr(r.turnover)], [`EBITDA (${num(r.margin * 100, 1)}%)`, cr(r.ebitda), 1], ['Depreciation', cr(-r.dep)], [`Interest on ${cr(r.debt)} debt`, cr(-r.interest)], ['Tax', cr(-r.tax)], ['PAT', cr(r.pat), 1]]))}${card(r.debt > 0 ? 'Can it service the loan?' : 'Funding', '', r.debt > 0 ? kv([['Own contribution', cr(r.own)], ['Cash accrual', cr(r.cash)], ['Loan principal per year', cr(r.principal)], ['Cash left after loan', cr(r.afterLoan), 1], ['DSCR (loan cover)', num(r.dscr, 2) + '×', 1]]) : kv([['Own contribution', cr(r.own)], ['Debt', 'None'], ['Cash accrual', cr(r.cash), 1]]))}</div>`;
+  }
+  const all = q.scenarios.map((x, i) => ({ n: x.name, v: vals(i), r: M.compute(vals(i)) })), g = f => x => x.r.ok ? f(x.r) : '–';
+  const table = (heads, rows, hl) => `<div class="scroll"><table><thead><tr><th scope="col"></th>${heads.map((x, i) => `<th scope="col" class="${i === hl ? 'hl' : ''}">${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(([l, cs, t]) => `<tr class="${t ? 'total' : ''}"><th scope="row">${l}</th>${cs.map((x, i) => `<td class="${i === hl ? 'hl' : ''}">${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  h += card('Compare scenarios', '', table(all.map(x => x.n), [
+    ['Automation', all.map(x => x.v.level === 'full' ? 'Fully' : 'Semi')], ['Capacity', all.map(x => (show(x.v.capacity) || '–') + ' T')], ['Utilisation', all.map(x => (show(x.v.util) || '–') + '%')], ['Selling price', all.map(x => '₹' + (show(x.v.asp) || '–') + ' / kg')], ['Material and variable cost', all.map(x => '₹' + (show(x.v.varCost) || '–') + ' / kg')], ['Cost per person', all.map(x => '₹' + (show(x.v.ctc) || '–') + ' lakh')],
+    ['Turnover', all.map(g(r => cr(r.turnover, 1)))], ['EBITDA', all.map(g(r => cr(r.ebitda)))], ['PAT', all.map(g(r => cr(r.pat)))], ['Automation saving', all.map(g(r => cr(r.saving)))], ['DSCR', all.map(g(r => r.dscr == null ? 'No debt' : num(r.dscr, 2) + '×'))], ['Payback', all.map(g(r => yrs(r.payback))), 1]], active));
+  const lv = ['semi', 'full'].map(l => M.compute(v, l)), need = f => r => r.ok ? f(r) : r.missing.some(m => m.key.startsWith(r.level + '.')) ? 'Figures needed' : '–';
+  h += card('Semi or fully automated', 'Same plant and funding, different automation level.', table(['Semi automated', 'Fully automated'], [['Investment', lv.map(need(r => cr(r.investment)))], ['People', lv.map(need(r => show(r.people)))], ['Yearly saving', lv.map(need(r => cr(r.saving)))], ['PAT', lv.map(need(r => cr(r.pat)))], ['Payback', lv.map(need(r => yrs(r.payback))), 1]], v.level === 'semi' ? 0 : 1));
+  const full = v.level === 'full', more = r.ok && r.perPerson > r.perPersonConv, sh = v.shifts;
+  const ben = [['Stronger quality checks', full ? 'Online inspection replaces manual sampling, so more defects are caught before dispatch.' : 'Online checks at key points support manual sampling, so more defects are caught before dispatch.'],
+    ['More tonnage, fewer people', more ? `${num(r.perPerson)} T per person a year, against ${num(r.perPersonConv)} T in a conventional plant.` : 'Produce more for each person employed.'],
+    ['Easier to scale', sh > 0 && sh < 3 ? `Running ${show(sh)} ${sh === 1 ? 'shift' : 'shifts'} a day leaves room to add another when demand rises.` : 'Output can grow without adding people at the same rate.'],
+    ['Less dependence on manpower', 'Output is steadier when people are absent or hard to hire.'], ['Safer handling', 'Less manual lifting of reels and stacks.'], ['Live monitoring', full ? 'Production and machine health visible at any time.' : 'Machine-level production data in place of paper reports.']];
+  h += `<section class="stack"><h2>Benefits beyond the numbers</h2><div class="benefits">${ben.map(([a, b]) => `<div><h3>${a}</h3><p>${b}</p></div>`).join('')}</div></section><p class="small">Indicative figures, subject to final quotation. Payback is before loan principal repayment. Interest and loan cover are for the first year on the full loan.</p>`;
+  el.innerHTML = h;
+}
+
+/* ---------- events ---------- */
+$('form').addEventListener('submit', e => e.preventDefault());
+$('form').addEventListener('input', e => {
+  const el = e.target, d = el.dataset;
+  if (d.c) { q.client[d.c] = el.value; return changed(); }
+  if (!d.k) return;
+  const x = parse(el.value), k = real(d.k), bad = Number.isNaN(x);
+  (el.closest('.box') || el).classList.toggle('bad', bad);
+  // Text that is not a number counts as missing, so an old value is never used silently.
+  setVal(k, bad ? null : x);
+  const s = d.k.startsWith('conv.') ? 'conv' : srcKey(d.k);
+  if (document.querySelector(`[data-src="${d.k.startsWith('conv.') ? 'conv' : d.k}"]`) && srcOf(s) === 'default') setSrc(s, 'estimate');
+  changed();
+});
+$('form').addEventListener('focusout', e => {
+  const el = e.target; if (!el.dataset.k) return;
+  if (!Number.isNaN(parse(el.value))) fillOne(el, cur());
+});
+$('form').addEventListener('change', e => {
+  const el = e.target;
+  if (el.dataset.src) { setSrc(srcKey(el.dataset.src), el.value); changed(); }
+  if (el.name === 'level') { setVal('level', el.value); fill(); changed(); }
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.reset) {
+    if (active) { delete q.scenarios[active].over[d.reset]; delete q.scenarios[active].src[d.reset]; } else q.base[d.reset] = null;
+    document.activeElement.blur(); fill(); changed();
+  } else if (d.scen) {
+    if (d.scen === 'add') { q.scenarios.push({ name: 'Scenario ' + (q.scenarios.length + 1), over: {}, src: {} }); active = q.scenarios.length - 1; fill(); changed(); }
+    else { active = +d.scen; fill(); paint(); }
+    document.querySelector(`[data-scen="${active}"]`).focus();
+  } else if (b.id === 'scenDel') {
+    if (confirm(`Remove the scenario "${q.scenarios[active].name}"?`)) { q.scenarios.splice(active, 1); active = 0; fill(); changed(); }
+  } else if ('goto' in d) {
+    location.hash = '#inputs'; route();
+    const lv = cur().level + '.', k = d.goto, t = k && (document.querySelector(`[data-k="${k}"]`) || document.querySelector(`[data-k="@${k.replace(lv, '')}"]`));
+    if (t) { t.scrollIntoView({ block: 'center' }); t.focus({ preventScroll: true }); }
+  } else if (d.open) {
+    if (dirty && !confirm('The current quote has changes that are not saved. Open another quote anyway?')) return;
+    load(JSON.parse(JSON.stringify(quotes().find(x => x.id === d.open)))); dirty = false; write(DRAFT, { q, dirty }); $('quotes').close(); fill(); paint();
+  } else if (d.del) {
+    const x = quotes().find(y => y.id === d.del);
+    if (confirm(`Delete the saved quote for ${x.client.company || 'unnamed client'}? This cannot be undone.`)) { write(STORE, quotes().filter(y => y.id !== d.del)); if (q.id === d.del) { dirty = true; delete q.savedAt; write(DRAFT, { q, dirty }); paint(); } listQuotes(); }
+  }
+});
+$('scenEdit').addEventListener('input', e => { if (e.target.id === 'scenName') { q.scenarios[active].name = e.target.value.trim() || 'Scenario ' + (active + 1); changed(); } });
+const quotes = () => (read(STORE) || []).filter(usable);
+function listQuotes() {
+  const a = quotes().sort((x, y) => (y.savedAt || 0) - (x.savedAt || 0));
+  $('quoteList').innerHTML = a.length ? a.map(x => `<div class="quote"><div><b>${esc(x.client.company || 'Unnamed client')}</b><div class="small">${esc(x.client.location || 'No location')}, saved ${new Date(x.savedAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}</div></div><div class="actions"><button type="button" class="btn" data-open="${esc(x.id)}">Open</button><button type="button" class="btn" data-del="${esc(x.id)}">Delete</button></div></div>`).join('') : '<p>No saved quotes yet.</p>';
+}
+$('saveQuote').onclick = () => {
+  if (!q.client.company) { alert('Enter the company name first, so you can find this quote later.'); $('c-company').focus(); return; }
+  q.savedAt = Date.now();
+  if (!write(STORE, quotes().filter(x => x.id !== q.id).concat(q))) { alert('This browser could not save the quote. Check that private browsing is off and storage is allowed.'); return; }
+  dirty = false; write(DRAFT, { q, dirty }); paint();
+};
+$('openQuotes').onclick = () => { listQuotes(); $('quotes').showModal(); };
+$('closeQuotes').onclick = () => $('quotes').close();
+$('newQuote').onclick = () => {
+  if (dirty && !confirm('The current quote has changes that are not saved. Start a new quote anyway?')) return;
+  load(newQuote()); dirty = false; write(DRAFT, { q, dirty }); fill(); paint(); $('c-company').focus();
+};
+function route() {
+  const id = ['why', 'inputs', 'results'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'why';
+  ['why', 'inputs', 'results'].forEach(x => { $('p-' + x).hidden = x !== id; });
+  document.querySelectorAll('nav a').forEach(a => a.hash === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+}
+addEventListener('hashchange', () => { route(); scrollTo(0, 0); });
+const draft = read(DRAFT);
+if (draft && usable(draft.q)) { load(draft.q); dirty = !!draft.dirty; } else load(newQuote());
+buildForm(); fill(); paint(); route();
+</script>
+</body>
+</html>
